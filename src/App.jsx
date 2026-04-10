@@ -1,31 +1,47 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { TextPlugin } from "gsap/TextPlugin";
+import { SplitText } from "gsap/all";
+
+gsap.registerPlugin(TextPlugin, SplitText);
+
 
 function App() {
-  useGSAP(()=>{
-    gsap.fromTo('#box', {
-      x:-125,
-      duration:2,
 
-    },{
-      x:125,
-      repeat:-1,
-      yoyo:true,
-      rotation:360,
-      duration:2,
+  useGSAP(()=>{
+    gsap.to('#page',{
+
     })
-  },[])
+
+    gsap.to('#language-learning-hub',{
+      opacity: 1,
+      y:20,
+      text: 'Language Learning Hub',
+      className: 'text-3xl text-center font-bold',
+
+    })
+    gsap.fromTo('.para',{
+      opacity: 0,
+      y:-20,
+    },{
+      opacity: 1,
+      y:20,
+
+    })
+}, [])
 
   return (
   <>
   <title>Language Learning Hub</title>  
   <main>
-  <div className="bg-neutral-900 min-h-screen text-zinc-50">
-    <h1 className="text-center text-3xl">Language Learning Hub</h1>
-    <div className="flex items-center justify-center h-100">
-      <div id="box" className="w-20 h-20 bg-indigo-50 rounded-lg"></div>
-  </div>
-  </div>
+
+<div className="text-zinc-50 bg-zinc-900 min-h-screen" id="page">
+    <h1 id="language-learning-hub" className="text-center text-3xl font-bold italic">LLH</h1>
+      <div className="container mx-auto py-10"></div>
+
+      <h2 className="text-2xl para font-semibold text-center">Don't learn for the sake of learning</h2>
+      <h2 className="text-2xl para font-bold text-center">Learn because you're <span id="want">meant</span> to.</h2>
+</div>
   </main>
   </>
   );
