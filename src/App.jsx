@@ -12,9 +12,8 @@ function App() {
     gsap.to('#language-learning-hub',{
       delay:0.5,
       opacity: 1,
-      y:20,
       text: 'Language Learning Hub',
-      className: 'text-3xl text-center font-bold',
+      className: 'text-3xl text-center font-bold p-20',
 
     })
     gsap.fromTo('.para',{
@@ -31,8 +30,8 @@ function App() {
   <>
   <title>Language Learning Hub</title>  
   <main>
-<div className="text-zinc-50 min-h-screen" id="page">
-    <h1 id="language-learning-hub" className="text-center text-3xl font-bold italic">LLH</h1>
+<div className="text-zinc-50 min-h-screen font-mono" id="page">
+    <h1 id="language-learning-hub" className="text-center text-3xl font-bold italic p-20">LLH</h1>
       <div className="container mx-auto py-10"></div>
 
       <h2 className="text-2xl para font-semibold text-center">Don't learn for the sake of learning.</h2>
